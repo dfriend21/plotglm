@@ -1,6 +1,21 @@
+
 ## `plotglm`
 
-Provides functions for plotting the predicted values for 1- and 2-covariate GLMs.
+Provides functions for plotting the predicted values for 1- and
+2-covariate GLMs.
+
+### Installation
+
+``` r
+# first install the 'remotes' package if you don't have it already
+install.packages("remotes")
+remotes::install_github("dfriend21/plotglm")
+```
+
+### Usage
+
+The primary function is `plot_glm()` - this function can be used with
+both 1- and 2-covariate GLMs. Run `?plot_glm` for more details.
 
 ``` r
 library(plotglm)

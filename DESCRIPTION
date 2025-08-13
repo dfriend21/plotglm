@@ -1,0 +1,16 @@
+Package: plotglm
+Title: Functions for plotting 1- and 2- covariate GLMs
+Version: 0.0.0.9000
+Author: Derek Friend
+Maintainer: Derek Friend <dafriend.R@gmail.com>
+Description: Functions for plotting 1- and 2- covariate GLMs
+Imports: 
+   ggplot2,
+   plotly,
+   rlang,
+   viridisLite
+License: MIT + file LICENSE
+Encoding: UTF-8
+Roxygen: list(markdown = TRUE)
+RoxygenNote: 7.3.2
+Suggests: tinytest

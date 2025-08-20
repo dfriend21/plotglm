@@ -24,12 +24,16 @@ predict_seq <- function(mod, lims = list(), n = 1000, type = "link") {
   covars <- mod_data[, -1, drop = FALSE]
   n_samp <- round(n ^ (1 / ncol(covars)))
   covars_samp <- lapply(names(covars), function(name_i) {
-    if (!is.null(lims[[name_i]])) {
-      lim_i <- lims[[name_i]]
+    if (is.numeric(covars[[name_i]])) {
+      if (!is.null(lims[[name_i]])) {
+        lim_i <- lims[[name_i]]
+      } else {
+        lim_i <- range(covars[[name_i]], na.rm = TRUE)
+      }
+      return(seq(lim_i[1], lim_i[2], length.out = n_samp))
     } else {
-      lim_i <- range(covars[[name_i]], na.rm = TRUE)
+      return(unique(covars[[name_i]]))
     }
-    seq(lim_i[1], lim_i[2], length.out = n_samp)
   }) |>
     setNames(names(covars))
   covars_grid <- expand.grid(covars_samp)

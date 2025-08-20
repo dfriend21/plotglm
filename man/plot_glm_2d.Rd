@@ -6,23 +6,26 @@
 \usage{
 plot_glm_2d(
   mod,
+  lims = NULL,
+  n = 1000,
   pt_args = list(),
   ln_args = list(),
-  lims = NULL,
   type = "response"
 )
 }
 \arguments{
 \item{mod}{object of class \code{glm}}
 
-\item{pt_args}{named list; parameters to be used for the points}
-
-\item{ln_args}{named list; parameters to be used for the line}
-
 \item{lims}{named list; optional; each element should be a two-element numeric vector giving
 the max and min values for a covariate, and the name of the element should match the name
 of a covariate in the model. If not provided, the max and min values in the original data
 are used.}
+
+\item{n}{integer; the approximate number of predicted values.}
+
+\item{pt_args}{list of aesthetic mappings to use for the points}
+
+\item{ln_args}{list of aesthetic mappings to use for the line}
 
 \item{type}{character; one of "link", "response", or "terms". See
 \code{?predict.glm} for more}
@@ -33,15 +36,13 @@ and the fitted line.
 }
 \examples{
 library(plotglm)
+library(plotglm)
 mod <- glm(vs ~ mpg, data = mtcars, family = binomial)
 plot_glm_2d(mod)
-plot_glm_2d(mod, ln_args = list(col = "blue"),
-            pt_args = list(col = "red"))
+plot_glm_2d(mod, ln_args = list(color = "blue"),
+               pt_args = list(color = "red"))
 
 mod2 <- glm(mpg ~ disp, data = mtcars, family = gaussian(link = "log"))
 plot_glm_2d(mod2, type = "link")
 plot_glm_2d(mod2, type = "response")
-}
-\seealso{
-See \code{\link[=plot_glm_2d_gg]{plot_glm_2d_gg()}} for creating the same plot using \code{ggplot2}
 }

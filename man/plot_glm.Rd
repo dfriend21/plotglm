@@ -14,7 +14,7 @@ plot_glm(mod, ...)
 }
 \description{
 Plots a 1- or 2- covariate GLM. This is a wrapper function that
-runs \code{\link[=plot_glm_2d_gg]{plot_glm_2d_gg()}} for a 1-covariate GLM and \code{\link[=plot_glm_3d]{plot_glm_3d()}} for a
+runs \code{\link[=plot_glm_2d]{plot_glm_2d()}} for a 1-covariate GLM and \code{\link[=plot_glm_3d]{plot_glm_3d()}} for a
 2-covariate GLM.
 }
 \examples{

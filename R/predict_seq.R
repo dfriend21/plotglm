@@ -10,17 +10,20 @@
 #' @param type character; one of "link", "response", or "terms". See 
 #'   `?predict.glm` for more
 #' @export
-predict_seq <- function(mod, lims = list(), n = 1000, type = "link") {
+predict_seq <- function(mod, lims = list(), n = 1000, type = "link", data = NULL) {
   if (!inherits(mod, "glm")) {
     if (inherits(mod, "lm")) {
-      stop("This function only works when using the 'glm()' function, not when ",
-           "using the 'lm()' function - try using 'glm()' to fit your model ",
-           "instead")
+      if (is.null(data)) {
+        stop("when 'mod' was created by 'lm', 'data' must be provided.")
+      }
+      # stop("This function only works when using the 'glm()' function, not when ",
+      #      "using the 'lm()' function - try using 'glm()' to fit your model ",
+      #      "instead")
+    } else {
+      stop("This function only works objects created via the 'glm()' function")
     }
-    stop("This function only works objects created via the 'glm()' function")
   }
-
-  mod_data <- get_base_vars(mod)
+  mod_data <- get_base_vars(mod, data)
   covars <- mod_data[, -1, drop = FALSE]
   n_samp <- round(n ^ (1 / ncol(covars)))
   covars_samp <- lapply(names(covars), function(name_i) {

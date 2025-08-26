@@ -7,6 +7,7 @@
 plot_glm_3d(
   mod,
   type = "response",
+  data = NULL,
   lims = list(),
   n = 1000,
   pt_col = "#fcb10f",

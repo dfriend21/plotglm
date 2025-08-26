@@ -4,7 +4,7 @@
 \alias{predict_seq}
 \title{Predict a model for evenly sampled values}
 \usage{
-predict_seq(mod, lims = list(), n = 1000, type = "link")
+predict_seq(mod, lims = list(), n = 1000, type = "link", data = NULL)
 }
 \arguments{
 \item{mod}{object of class \code{glm}}

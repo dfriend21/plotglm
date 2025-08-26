@@ -10,7 +10,8 @@ plot_glm_2d(
   n = 1000,
   pt_args = list(),
   ln_args = list(),
-  type = "response"
+  type = "response",
+  data = NULL
 )
 }
 \arguments{

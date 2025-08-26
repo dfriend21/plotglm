@@ -99,8 +99,8 @@
 #' plot_glm_2d(mod2, type = "response")
 #' @export
 plot_glm_2d <- function(mod, lims = NULL, n = 1000, pt_args = list(),
-                           ln_args = list(), type = "response") {
-  mod_data <- get_base_vars(mod)
+                           ln_args = list(), type = "response", data = NULL) {
+  mod_data <- get_base_vars(mod, data)
   vars <- names(mod_data)
   # stopifnot(length(vars) == 2)
   ylab <- vars[1]
@@ -111,7 +111,7 @@ plot_glm_2d <- function(mod, lims = NULL, n = 1000, pt_args = list(),
   if (!is.null(lims) && !is.list(lims)) {
     lims <- setNames(list(lims), vars[2L])
   }
-  pred <- predict_seq(mod, lims = lims, n = n, type = type)
+  pred <- predict_seq(mod, lims = lims, n = n, type = type, data = data)
   ln_args <- merge_lists(ln_args, list(color = "red"))
 
   if (length(vars) > 2) {
@@ -134,10 +134,12 @@ plot_glm_2d <- function(mod, lims = NULL, n = 1000, pt_args = list(),
     aes <- ggplot2::aes(x = !!as.name(x_var), y = !!as.name(y_var))
   }
 
+  fm <- mod$terms
+  attributes(fm) <- NULL
   ggplot2::ggplot(mod_data, mapping = aes) +
     rlang::inject(ggplot2::geom_point(!!!pt_args)) +
     rlang::inject(ggplot2::geom_line(data = pred, mapping = aes, !!!ln_args)) +
-    ggplot2::labs(title = paste0(capture.output(mod$formula), " | ", mod$family$family),
+    ggplot2::labs(title = paste0(capture.output(fm), " | ", mod$family$family),
                   y= ylab)
 
   # ggplot2::ggplot(mod_data) +
@@ -176,13 +178,13 @@ rank_friendly <- function(x, decreasing = FALSE) {
 #' mod <- glm(vs ~ mpg + disp, data = mtcars, family = binomial)
 #' plot_glm(mod)
 #' @export
-plot_glm_3d <- function(mod, type = "response", lims = list(), n = 1000,
+plot_glm_3d <- function(mod, type = "response", data = NULL, lims = list(), n = 1000,
                         pt_col = "#fcb10f", pt_size = 5, 
                         surface_col = viridisLite::viridis(100),
                         surface_opacity = .5) {
-  mod_data <- get_base_vars(mod)
+  mod_data <- get_base_vars(mod, data = data)
   # vars <- all.vars(mod$formula)
-  pred <- predict_seq(mod, lims = lims, type = type, n = n)
+  pred <- predict_seq(mod, lims = lims, type = type, n = n, data = data)
   inds <- vapply(pred[, 1:2], rank_friendly, integer(nrow(pred)), decreasing = FALSE)
   # x <- pred[which(!duplicated(inds[, 1])), 1]
   # y <- pred[which(!duplicated(inds[, 2])), 2]
@@ -207,6 +209,8 @@ plot_glm_3d <- function(mod, type = "response", lims = list(), n = 1000,
     surface_col
   )
   
+  fm <- mod$terms
+  attributes(fm) <- NULL
   plotly::plot_ly() |>
     plotly::add_surface(z = t(mat), x = sort(unique(pred[, 1])), y = sort(unique(pred[, 2])),
     # plotly::add_surface(z = t(mat), x = x, y = y,
@@ -216,7 +220,8 @@ plot_glm_3d <- function(mod, type = "response", lims = list(), n = 1000,
     plotly::add_markers(x = mod_data[, 2], y = mod_data[, 3], z = mod_data[, 1],
                 marker = list(color = pt_col, size = pt_size)) |>
     plotly::layout(
-      title = paste0(capture.output(mod$formula), " | ", mod$family$family),
+      # title = paste0(capture.output(mod$formula), " | ", mod$family$family),
+      title = paste0(capture.output(fm), " | ", mod$family$family),
       scene = list(
         xaxis = list(title = names(mod_data)[2]),
         yaxis = list(title = names(mod_data)[3]),
